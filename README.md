@@ -11,9 +11,9 @@ against enemies whose intents are telegraphed above their heads, spend your
 3 Energy wisely, and build your deck room by room — until the Lantern King
 falls, or your light goes out.
 
-- 25 cards (attacks, skills, powers), each upgradeable at rest-site forges
-- 11 hand-drawn-in-code creatures with readable intents: attacks, blocks,
-  buffs, hexes and burn, plus two elites and the Lantern King boss
+- 30 cards (attacks, skills, powers), each upgradeable at rest-site forges
+- 13 hand-drawn-in-code creatures with readable intents: attacks, blocks,
+  buffs, hexes and burn, including two elites and the Lantern King boss
 - 10 relics, 4 potions, gold, a moth merchant, strange events
 - Block, Strength, Dexterity, Vulnerable, Weak and Burn status play
 - Seeded runs (`?seed=N`), synthesized sound, keyboard + mouse, fully offline
