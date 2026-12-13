@@ -490,8 +490,8 @@ function dockHtml() {
     <div class="pile"><div class="pile-card">${c.drawPile.length}</div><span>DRAW PILE</span></div>
     <div id="hand">${c.hand.map((card, i) => {
       const def = cardDef(card);
-      const rot = n > 1 ? (i - (n - 1) / 2) * 4.2 : 0;
-      const lift = n > 1 ? Math.abs(i - (n - 1) / 2) * 7 - 16 : -8;
+      const rot = n > 1 ? (i - (n - 1) / 2) * 3.4 : 0;
+      const lift = n > 1 ? Math.abs(i - (n - 1) / 2) * 6 - 18 : -10;
       const html = cardHtml(card, `data-action="card" data-i="${i}" style="transform:rotate(${rot}deg) translateY(${lift}px)"`,
         `${def.cost > c.energy ? 'unplayable' : ''} ${c.selected === i ? 'selected' : ''}`);
       return html.replace(/<\/div>$/, `<div class="key">key ${i + 1}</div></div>`);
@@ -545,7 +545,7 @@ function overlayHtml() {
       <button class="big-btn" data-action="start">🏮 BEGIN THE CLIMB</button>
       <p class="sub" style="margin-top:10px;font-size:13.5px">Seed ${S.runSeed} · keyboard + mouse · sound on first click (M to mute)</p>
     </div></div>`;
-    case 'map': return `<div id="overlay"><div class="panel">
+    case 'map': return `<div id="overlay"><div class="panel map-panel">
       <h2>THE SUNKEN SPIRE</h2>
       <p class="sub">${esc(S.log)}<br>Glowing rooms are within reach — click one to enter. The crown is the Lantern King.</p>
       ${fullMapHtml()}
