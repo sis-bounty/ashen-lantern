@@ -131,7 +131,7 @@
   #endturn:disabled { opacity: .45; cursor: default; transform: none; }
 
   /* ---------- cards ---------- */
-  .card { position: relative; width: 140px; height: 190px; flex: 0 0 auto; margin: 0 -6px; border-radius: 13px;
+  .card { position: relative; width: 140px; height: 190px; flex: 0 0 auto; margin: 0 -2px; border-radius: 13px;
     padding: 7px 8px 6px; text-align: center; color: #2a1c0c; transform-origin: 50% 115%;
     background: linear-gradient(#fdf3d0, #f2dfae 55%, #e3c98c); border: 3.5px solid #8a6a2e;
     box-shadow: 0 10px 22px rgba(0,0,0,.62), inset 0 0 0 2px #fff8e088, inset 0 0 22px #b8862e55;
@@ -148,8 +148,9 @@
     display: grid; place-items: center; font-size: 21px; font-weight: bold; color: #fff8e0;
     background: radial-gradient(circle at 34% 28%, #bdf1ff, #2e8ab8 55%, #14527a);
     border: 3px solid #ffe9a8; box-shadow: 0 4px 10px rgba(0,0,0,.55); text-shadow: 0 1px 3px #000; }
-  .card .cname2 { font-size: 14.5px; padding-left: 16px; font-weight: bold; letter-spacing: .3px; line-height: 1.12; min-height: 32px;
-    display: grid; place-items: center; padding: 0 4px; color: #3a2410; }
+  /* name sits right of the cost badge (badge spans x -11..29) so no letter hides under it */
+  .card .cname2 { font-size: 14px; font-weight: bold; letter-spacing: .2px; line-height: 1.12; min-height: 32px;
+    display: grid; place-items: center; padding: 0 2px 0 33px; color: #3a2410; }
   .card .art { border: 2.5px solid #8a6a2e; border-radius: 8px; overflow: hidden; line-height: 0; background: #0e2e3a; }
   .card-art-svg { width: 100%; height: 66px; }
   .card .ctype { display: inline-block; margin-top: -11px; position: relative; z-index: 2; font-size: 10.5px;
@@ -188,20 +189,21 @@
   .title-figures .figure { height: 196px; }
   .title-figures .boss-fig .figure { height: 224px; }
 
-  /* full map */
-  .fullmap { display: flex; flex-direction: column-reverse; gap: 8px; align-items: center; margin: 4px 0 2px; }
-  .map-row { display: flex; gap: 62px; justify-content: center; position: relative; }
-  .map-node { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  /* full map: nodes placed on a fixed stage, SVG paths drawn between connected rooms */
+  .fullmap { position: relative; width: 680px; max-width: 100%; height: 500px; margin: 2px auto 0; }
+  .map-paths { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map-node { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; position: absolute;
+    transform: translate(-50%, -50%); z-index: 2;
     background: radial-gradient(circle at 35% 30%, #2e6a72, #0d3542); border: 3px solid #4a7a82; color: #9fd8cf;
     box-shadow: 0 6px 16px rgba(0,0,0,.55); }
-  .map-node small { position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-    font-size: 10px; letter-spacing: .6px; color: #d8f2ea; font-weight: bold; text-shadow: 0 1px 4px #000; }
+  .map-node small { position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    font-size: 9.5px; letter-spacing: .6px; color: #d8f2ea; font-weight: bold; text-shadow: 0 1px 4px #000; }
   .map-node.reachable { border-color: #ffd97a; color: #ffd97a; cursor: pointer; animation: pulse 1.5s ease-in-out infinite; }
-  .map-node.reachable:hover { transform: scale(1.14); }
+  .map-node.reachable:hover { transform: translate(-50%, -50%) scale(1.14); }
   .map-node.done { background: radial-gradient(circle at 35% 30%, #3a7a4e, #1d4a2e); border-color: #57c785; color: #c8ffd8; }
   .map-node.now { background: radial-gradient(circle at 35% 30%, #ffe9a8, #e8b34b); border-color: #fff3c4; color: #5a3a08;
     box-shadow: 0 0 24px #ffb340; }
-  .map-node.boss { width: 52px; height: 52px; border-color: #e4572e; color: #ffb37a; }
+  .map-node.boss { width: 46px; height: 46px; border-color: #e4572e; color: #ffb37a; }
   @keyframes pulse { 50% { box-shadow: 0 0 22px #ffb340bb; } }
 
   .shop-grid { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
