@@ -29,6 +29,11 @@ export const CARDS = {
   avalanche: { name: 'Stone Avalanche', cost: 3, type: 'Attack', rarity: 'rare', art: 'stones', dmg: 18, all: true, vuln: 1, text: 'Deal 18 damage to ALL enemies. Apply 1 Vulnerable.', up: { dmg: 24, text: 'Deal 24 damage to ALL enemies. Apply 1 Vulnerable.' } },
   sanctuary: { name: 'Sanctuary', cost: 2, type: 'Skill', rarity: 'rare', art: 'sanctuary', block: 16, heal: 6, text: 'Gain 16 Block. Heal 6 HP.', up: { block: 22, heal: 9, text: 'Gain 22 Block. Heal 9 HP.' } },
   flare:     { name: 'Starflare', cost: 0, type: 'Attack', rarity: 'rare', art: 'star', dmg: 9, exhaust: true, text: 'Deal 9 damage. Exhaust.', up: { dmg: 13, text: 'Deal 13 damage. Exhaust.' } },
+  veil:      { name: 'Mothwing Veil', cost: 1, type: 'Skill', rarity: 'common', art: 'veil', block: 4, weak: 1, text: 'Gain 4 Block. Apply 1 Weak.', up: { block: 7, weak: 2, text: 'Gain 7 Block. Apply 2 Weak.' } },
+  lash:      { name: 'Cinder Lash', cost: 1, type: 'Attack', rarity: 'common', art: 'lash', dmg: 3, hits: 3, text: 'Deal 3 damage three times.', up: { dmg: 4, text: 'Deal 4 damage three times.' } },
+  oil:       { name: 'Lantern Oil', cost: 0, type: 'Skill', rarity: 'uncommon', art: 'oil', energy: 1, draw: 1, exhaust: true, text: 'Gain 1 Energy. Draw 1 card. Exhaust.', up: { energy: 2, text: 'Gain 2 Energy. Draw 1 card. Exhaust.' } },
+  gravetoll: { name: 'Grave Toll', cost: 2, type: 'Attack', rarity: 'uncommon', art: 'gravetoll', dmg: 9, vuln: 2, weak: 1, text: 'Deal 9 damage. Apply 2 Vulnerable and 1 Weak.', up: { dmg: 12, vuln: 3, text: 'Deal 12 damage. Apply 3 Vulnerable and 1 Weak.' } },
+  dawn:      { name: 'Dawn Procession', cost: 2, type: 'Power', rarity: 'rare', art: 'dawn', str: 1, dex: 1, heal: 6, text: 'Gain 1 Strength and 1 Dexterity. Heal 6 HP.', up: { str: 2, dex: 2, heal: 8, text: 'Gain 2 Strength and 2 Dexterity. Heal 8 HP.' } },
 };
 
 export const STARTER_DECK = ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'guard', 'ember', 'sidestep'];
@@ -60,6 +65,12 @@ export const ENEMIES = {
   wraith:  { name: 'Mirror Wraith', hp: 46, art: 'wraith', moves: [
     { kind: 'attack', dmg: 10, label: 'Glass Shard' }, { kind: 'debuff', label: 'Hollow Gaze' },
     { kind: 'attack', dmg: 14, label: 'Shattering Wail' }] },
+  moth:    { name: 'Moth Acolyte', hp: 36, art: 'moth', moves: [
+    { kind: 'attack', dmg: 8, label: 'Dust Wing' }, { kind: 'debuff', label: 'Powder Hex' },
+    { kind: 'buff', n: 2, label: 'Candle Prayer' }, { kind: 'attack', dmg: 11, label: 'Pilgrim Sting' }] },
+  crab:    { name: 'Kiln Crab', hp: 52, art: 'crab', moves: [
+    { kind: 'attack', dmg: 12, label: 'Kiln Claw' }, { kind: 'defend', n: 10, label: 'Fired Shell' },
+    { kind: 'attack2', dmg: 5, label: 'Snap & Scuttle' }, { kind: 'burn', n: 2, label: 'Ember Vent' }] },
   minotaur:{ name: 'Brass Minotaur', hp: 95, art: 'minotaur', elite: true, moves: [
     { kind: 'attack', dmg: 16, label: 'Gore Charge' }, { kind: 'buff', n: 3, label: 'Bellowing Rage' },
     { kind: 'attack2', dmg: 7, label: 'Twin Hooves' }, { kind: 'defend', n: 14, label: 'Brass Hide' }] },
@@ -75,8 +86,10 @@ export const ENEMIES = {
 // Encounter tables by depth: [enemy ids] picked by the seeded rng.
 export const ENCOUNTERS = {
   early: [['imp'], ['bat', 'bat'], ['imp', 'bat'], ['hound'], ['archer']],
-  mid:   [['hound', 'bat'], ['witch'], ['archer', 'imp'], ['knight'], ['golem'], ['wraith', 'bat']],
-  late:  [['knight', 'witch'], ['golem', 'imp'], ['wraith', 'archer'], ['knight', 'hound'], ['golem', 'witch']],
+  mid:   [['hound', 'bat'], ['witch'], ['archer', 'imp'], ['knight'], ['golem'], ['wraith', 'bat'],
+          ['moth', 'bat'], ['crab']],
+  late:  [['knight', 'witch'], ['golem', 'imp'], ['wraith', 'archer'], ['knight', 'hound'], ['golem', 'witch'],
+          ['crab', 'archer'], ['moth', 'knight']],
   elite: [['minotaur'], ['serpent']],
   boss:  [['king']],
 };

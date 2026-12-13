@@ -1,5 +1,5 @@
 // Ashen Lantern art — every figure is drawn in code as layered SVG: hooded keeper,
-// eleven spire creatures, card illustrations, icons and the arched hall behind them.
+// thirteen spire creatures, card illustrations, icons and the arched hall behind them.
 // Gradients are namespaced per figure so several can share one page.
 
 const G = (id, stops) =>
@@ -120,6 +120,30 @@ const BODIES = {
     <path d="M20 84 L8 66 M28 88 L20 68 M180 84 L192 66 M172 88 L180 68" stroke="#c8dbe8" stroke-width="5" stroke-linecap="round"/>
     <path d="M78 160 L100 146 L122 160 L112 196 L88 196Z" fill="#c8b8e8" opacity=".55" stroke="#e8e2f4" stroke-width="2"/>
     <circle cx="64" cy="196" r="5" fill="#c8a8ff" opacity=".8"/><circle cx="140" cy="210" r="4" fill="#c8a8ff" opacity=".8"/><circle cx="100" cy="222" r="4" fill="#7ae8ff" opacity=".8"/>`,
+  moth: (g) => `<path d="M96 92 C48 52 14 54 4 22 C34 30 40 14 38 2 C64 28 88 42 96 62Z M104 92 C152 52 186 54 196 22 C166 30 160 14 162 2 C136 28 112 42 104 62Z" fill="#e8d8b0" stroke="#4a3a1a" stroke-width="3"/>
+    <circle cx="46" cy="52" r="13" fill="#b8862e" opacity=".75"/><circle cx="154" cy="52" r="13" fill="#b8862e" opacity=".75"/>
+    <circle cx="46" cy="52" r="6" fill="#2a1c0c"/><circle cx="154" cy="52" r="6" fill="#2a1c0c"/>
+    <path d="M100 66 C70 74 60 118 68 166 L80 214 L94 182 L106 214 L120 182 L132 214 L132 166 C140 118 130 74 100 66Z" fill="${g}" stroke="#33240e" stroke-width="3"/>
+    <path d="M84 66 C76 42 60 30 44 32 M116 66 C124 42 140 30 156 32" fill="none" stroke="#4a3a1a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="42" cy="32" r="6" fill="#ffb340"/><circle cx="158" cy="32" r="6" fill="#ffb340"/>
+    <circle cx="100" cy="98" r="31" fill="#f2e3c4" stroke="#33240e" stroke-width="3"/>
+    ${eye(88, 94, 5, '#8a5a1a')}${eye(112, 94, 5, '#8a5a1a')}
+    <path d="M90 116 Q100 124 110 116" stroke="#7a5514" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="78" cy="108" r="6" fill="#e8a87a" opacity=".6"/><circle cx="122" cy="108" r="6" fill="#e8a87a" opacity=".6"/>
+    <path d="M76 146 L124 146 L118 196 L82 196Z" fill="#7a4a5e" stroke="#33240e" stroke-width="2.5"/>
+    <path d="M100 156 C108 168 108 178 100 186 C92 178 92 168 100 156Z" fill="#ffb340"/>
+    <path d="M68 150 C44 160 36 186 44 206 M132 150 C156 160 164 186 156 206" stroke="#8a6a3a" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+  crab: (g) => `<path d="M52 196 L24 226 M66 204 L48 236 M134 204 L152 236 M148 196 L176 226" stroke="#7a2c12" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="100" cy="162" rx="72" ry="52" fill="${g}" stroke="#38120a" stroke-width="3.5"/>
+    <path d="M40 148 Q100 116 160 148 M48 178 Q100 152 152 178" fill="none" stroke="#38120a" stroke-width="3" opacity=".55"/>
+    <path d="M62 122 L74 100 L86 120 M96 114 L108 92 L118 116 M126 122 L140 104 L146 128" fill="#a83a14" stroke="#38120a" stroke-width="3"/>
+    <circle cx="100" cy="152" r="17" fill="#ffb340" opacity=".9"/><path d="M100 138 C108 150 108 160 100 168 C92 160 92 150 100 138Z" fill="#fff3c4"/>
+    <path d="M78 122 L72 92 M122 122 L128 92" stroke="#7a2c12" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="71" cy="86" r="13" fill="#f2e3c4" stroke="#38120a" stroke-width="3"/><circle cx="129" cy="86" r="13" fill="#f2e3c4" stroke="#38120a" stroke-width="3"/>
+    ${eye(71, 86, 4.5, '#2a1608')}${eye(129, 86, 4.5, '#2a1608')}
+    <path d="M38 150 C10 140 2 106 18 84 C30 68 54 70 62 88 L44 96 L58 108 C48 124 46 138 50 152Z" fill="#c65a2e" stroke="#38120a" stroke-width="3.5"/>
+    <path d="M162 150 C190 140 198 106 182 84 C170 68 146 70 138 88 L156 96 L142 108 C152 124 154 138 150 152Z" fill="#c65a2e" stroke="#38120a" stroke-width="3.5"/>
+    <path d="M84 196 Q100 206 116 196" stroke="#38120a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   minotaur: (g) => `<path d="M100 84 C56 94 44 152 54 212 L70 244 L90 210 L110 244 L130 210 L146 244 L148 212 C158 152 144 94 100 84Z" fill="${g}" stroke="#1f1206" stroke-width="3.5"/>
     <path d="M56 76 C28 70 12 44 20 18 C36 42 54 52 70 54Z M144 76 C172 70 188 44 180 18 C164 42 146 52 130 54Z" fill="#efe6cc" stroke="#1f1206" stroke-width="3"/>
     <circle cx="100" cy="88" r="38" fill="#8a5a2e" stroke="#1f1206" stroke-width="3.5"/>
@@ -167,7 +191,8 @@ const BODIES = {
 const PALETTES = {
   imp: ['#e8975a', '#a83a14'], bat: ['#7a63b8', '#33245e'], hound: ['#c65a2e', '#5e2410'],
   archer: ['#4a6e58', '#22392c'], witch: ['#4a2a72', '#1d0f38'], golem: ['#5d94a8', '#24424f'],
-  knight: ['#6e8fa3', '#2c4252'], wraith: ['#a892d8', '#4a3878'], minotaur: ['#a8703a', '#4a2c10'],
+  knight: ['#6e8fa3', '#2c4252'], wraith: ['#a892d8', '#4a3878'], moth: ['#c8a86a', '#6e5226'],
+  crab: ['#e07a3e', '#8a3414'], minotaur: ['#a8703a', '#4a2c10'],
   serpent: ['#2e9a86', '#0f4a42'], king: ['#7a2222', '#2a0808'],
 };
 
@@ -205,6 +230,11 @@ const CARD_SCENES = {
   stones: '<path d="M16 92 L44 52 L74 92Z" fill="#5d7d8f"/><path d="M52 92 L84 40 L112 92Z" fill="#7a9aae"/><circle cx="36" cy="30" r="12" fill="#8fa8b8"/><circle cx="78" cy="18" r="9" fill="#a8c0d0"/><path d="M30 44 L38 56 M72 30 L80 42" stroke="#ffd97a" stroke-width="4" stroke-linecap="round"/>',
   sanctuary: '<path d="M22 96 L22 48 Q60 12 98 48 L98 96Z" fill="#f2ecd8" stroke="#e8b34b" stroke-width="4"/><path d="M46 96 L46 58 Q60 44 74 58 L74 96Z" fill="#1d6f6a"/><circle cx="60" cy="36" r="9" fill="#ffb340"/>',
   star: '<path d="M60 6 L72 42 L110 42 L80 64 L92 100 L60 78 L28 100 L40 64 L10 42 L48 42Z" fill="#ffd97a" stroke="#e8b34b" stroke-width="3"/><circle cx="60" cy="56" r="11" fill="#fff3c4"/>',
+  veil: '<path d="M56 52 C30 26 12 26 6 8 C26 16 30 6 30 0 C44 16 54 30 56 42Z M64 52 C90 26 108 26 114 8 C94 16 90 6 90 0 C76 16 66 30 64 42Z" fill="#e8d8b0" stroke="#8a6a2e" stroke-width="3"/><circle cx="30" cy="30" r="7" fill="#b8862e"/><circle cx="90" cy="30" r="7" fill="#b8862e"/><ellipse cx="60" cy="68" rx="17" ry="30" fill="#7a4a5e" stroke="#e8b34b" stroke-width="3"/><path d="M60 52 C67 62 67 70 60 77 C53 70 53 62 60 52Z" fill="#ffb340"/>',
+  lash: '<path d="M22 96 C30 56 58 30 98 18" fill="none" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/><path d="M30 100 C42 64 68 42 102 34" fill="none" stroke="#ffb340" stroke-width="6" stroke-linecap="round"/><path d="M98 18 L108 8 M102 34 L114 28" stroke="#ffd97a" stroke-width="5" stroke-linecap="round"/><rect x="14" y="88" width="20" height="10" rx="4" fill="#5a3a16" transform="rotate(-38 24 93)"/><circle cx="70" cy="70" r="4" fill="#ffb340"/><circle cx="48" cy="84" r="3" fill="#e4572e"/>',
+  oil: '<path d="M46 34 L74 34 L80 92 Q60 100 40 92Z" fill="#b8862e" stroke="#7a5514" stroke-width="4"/><rect x="52" y="18" width="16" height="16" rx="3" fill="#5a3a16"/><path d="M60 44 C70 58 70 70 60 79 C50 70 50 58 60 44Z" fill="#ffb340"/><path d="M60 60 C65 67 65 72 60 76 C55 72 55 67 60 60Z" fill="#fff3c4"/><circle cx="30" cy="40" r="4" fill="#ffd97a"/><circle cx="92" cy="56" r="3" fill="#ffb340"/>',
+  gravetoll: '<path d="M60 10 C86 10 94 36 94 58 L102 76 L18 76 L26 58 C26 36 34 10 60 10Z" fill="#4a5a66" stroke="#c8dbe8" stroke-width="4"/><circle cx="60" cy="86" r="8" fill="#8fa8b8"/><path d="M48 30 L60 48 L52 62 M72 26 L64 44" stroke="#141e26" stroke-width="4" fill="none"/><path d="M12 40 Q6 58 12 72 M108 40 Q114 58 108 72" stroke="#9b7ede" stroke-width="4" fill="none"/>',
+  dawn: '<circle cx="60" cy="66" r="24" fill="#ffb340"/><path d="M60 22 L60 34 M26 36 L34 44 M94 36 L86 44 M14 66 L26 66 M94 66 L106 66" stroke="#ffd97a" stroke-width="6" stroke-linecap="round"/><path d="M6 96 Q34 82 60 96 Q86 110 114 96 L114 106 L6 106Z" fill="#1d6f6a"/><path d="M34 84 L40 72 L46 84 M56 88 L62 74 L68 88 M78 84 L84 72 L90 84" fill="#0d3542"/>',
 };
 
 export function cardArt(kind) {

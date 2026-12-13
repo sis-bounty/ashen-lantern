@@ -504,16 +504,35 @@ function dockHtml() {
 function fullMapHtml() {
   const reach = S.screen === 'map' ? reachable() : [];
   const reachRow = S.pos.row + 1;
-  return `<div class="fullmap">${S.map.map((row, r) =>
-    `<div class="map-row">${row.map((node, i) => {
-      const meta = NODE_META[node.type];
-      const isReach = r === reachRow && reach.includes(i);
-      const cls = S.pos.row === r && S.pos.idx === i ? 'now' : node.done ? 'done' : isReach ? 'reachable' : '';
-      return `<div class="map-node ${cls} ${node.type === 'boss' ? 'boss' : ''}"
-        ${isReach ? `data-action="node" data-row="${r}" data-i="${i}"` : ''}
-        title="Floor ${r + 1}: ${meta.label}" style="color:${cls === 'now' ? '' : meta.color}">
-        ${icon(meta.icon, node.type === 'boss' ? 38 : 29)}<small>${meta.label}</small></div>`;
-    }).join('')}</div>`).join('')}</div>`;
+  // stage coordinates (680x500): floor 1 at the bottom, the King at the top;
+  // each row is centred with fixed spacing so paths slope like a spire stair.
+  const at = (r, i) => ({ x: 340 + (i - (S.map[r].length - 1) / 2) * 150, y: 466 - r * 49 });
+  let paths = '';
+  S.map.forEach((row, r) => row.forEach((node, i) => {
+    const a = at(r, i);
+    for (const j of node.next) {
+      const b = at(r + 1, j);
+      const active = S.pos.row === r && S.pos.idx === i; // paths out of the room you stand in
+      const walked = node.done && S.map[r + 1][j].done;
+      const stroke = active ? '#ffd97a' : walked ? '#57c785' : '#b8862e';
+      const width = active ? 5 : 3.2;
+      const opacity = active ? 1 : walked ? 0.85 : 0.5;
+      paths += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}"
+        stroke-width="${width}" stroke-linecap="round" opacity="${opacity}"/>`;
+    }
+  }));
+  const nodes = S.map.map((row, r) => row.map((node, i) => {
+    const meta = NODE_META[node.type];
+    const isReach = r === reachRow && reach.includes(i);
+    const cls = S.pos.row === r && S.pos.idx === i ? 'now' : node.done ? 'done' : isReach ? 'reachable' : '';
+    const p = at(r, i);
+    return `<div class="map-node ${cls} ${node.type === 'boss' ? 'boss' : ''}"
+      ${isReach ? `data-action="node" data-row="${r}" data-i="${i}"` : ''}
+      title="Floor ${r + 1}: ${meta.label}"
+      style="left:${p.x}px;top:${p.y}px;color:${cls === 'now' ? '' : meta.color}">
+      ${icon(meta.icon, node.type === 'boss' ? 32 : 24)}<small>${meta.label}</small></div>`;
+  }).join('')).join('');
+  return `<div class="fullmap"><svg class="map-paths" viewBox="0 0 680 500" aria-hidden="true">${paths}</svg>${nodes}</div>`;
 }
 
 function overlayHtml() {
@@ -771,7 +790,7 @@ function stageShot(name) {
     S.deck.push({ id: 'cleave', up: false }, { id: 'ward', up: false });
     gainRelic('quill');
     S.gold = 141; S.hp = 61; S.floor = 4; S.pos = { row: 3, idx: 0 }; S.map[3][0].done = true;
-    S.reward = { gold: 87, choices: ['pyre', 'phoenix', 'avalanche'], relic: 'bell', potion: 'bomb' };
+    S.reward = { gold: 87, choices: ['pyre', 'dawn', 'phoenix'], relic: 'bell', potion: 'bomb' };
     S.screen = 'reward';
     S.log = 'The Brass Minotaur falls. Spoils glitter in the lantern light.';
   } else { // combat, the cover: a real first fight with a rich hand
@@ -780,16 +799,16 @@ function stageShot(name) {
     S.gold = 126; S.floor = 2; S.pos = { row: 1, idx: 1 }; S.map[0][1].done = true; S.map[1][1].done = true;
     S.potions = ['heal', 'energy'];
     startCombat('battle');
-    S.combat.enemies = [spawnEnemy('witch'), spawnEnemy('hound')];
+    S.combat.enemies = [spawnEnemy('witch'), spawnEnemy('moth')];
     S.combat.enemies[0].hp = 34; S.combat.enemies[0].burn = 3;
-    S.combat.enemies[1].hp = 29; S.combat.enemies[1].vuln = 2;
+    S.combat.enemies[1].hp = 27; S.combat.enemies[1].vuln = 2;
     S.combat.enemies[0].moveIdx = 3; // Vine Lash, 11
-    S.combat.enemies[1].moveIdx = 0; // Maul, 10
+    S.combat.enemies[1].moveIdx = 0; // Dust Wing, 8
     S.combat.block = 8; S.combat.str = 1;
     S.combat.hand = [{ id: 'ember', up: false }, { id: 'cleave', up: false }, { id: 'guard', up: true },
-      { id: 'hymn', up: false }, { id: 'strike', up: false }];
+      { id: 'hymn', up: false }, { id: 'lash', up: false }];
     S.combat.target = 0;
-    S.log = 'Thorn Witch and Cinder Hound circle your lantern light. Read their intents!';
+    S.log = 'Thorn Witch and Moth Acolyte circle your lantern light. Read their intents!';
   }
   render();
   window.__shotReady = true;
